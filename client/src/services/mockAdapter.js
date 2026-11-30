@@ -170,17 +170,17 @@ export const mockAdapter = {
 
   async login(email, password) {
     await new Promise(r => setTimeout(r, 400));
+    const cleanEmail = (email || '').trim().toLowerCase();
     if (
-      (email === 'admin@sipepes.com' && password === 'admin123') ||
-      (email === 'admin@sipepes.or.id' && password === 'admin123') ||
-      (email && password)
+      (cleanEmail === 'admin' || cleanEmail === 'admin@sipepes.com' || cleanEmail === 'admin@sipepes.or.id') &&
+      password === 'mpsijaya'
     ) {
       localStorage.setItem('sipepes_admin_token', 'mock_jwt_token_admin_musilaban_2026');
       localStorage.setItem('sipepes_admin_user', JSON.stringify(mockAdminUser));
       return { success: true, data: { token: 'mock_jwt_token_admin_musilaban_2026', user: mockAdminUser } };
     }
-    const err = new Error('Kombinasi Email dan password tidak valid');
-    err.status = 400;
+    const err = new Error('Username/Email atau kata sandi tidak valid.');
+    err.status = 401;
     throw err;
   },
 };

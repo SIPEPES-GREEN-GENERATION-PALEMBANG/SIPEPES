@@ -21,17 +21,7 @@ export function useValidReports(filters = {}) {
     if (!isSilent) setLoading(true);
     try {
       const activeService = isMock ? mockAdapter : reportsService;
-      let res;
-      try {
-        res = await activeService.getPublicReports(filtersRef.current);
-      } catch (apiErr) {
-        if (!isMock) {
-          console.warn('Gagal memuat API live, mencoba mock adapter:', apiErr.message);
-          res = await mockAdapter.getPublicReports(filtersRef.current);
-        } else {
-          throw apiErr;
-        }
-      }
+      const res = await activeService.getPublicReports(filtersRef.current);
 
       const list = Array.isArray(res?.data) ? res.data : (res?.data?.reports || []);
       // Pastikan hanya status valid/terverifikasi

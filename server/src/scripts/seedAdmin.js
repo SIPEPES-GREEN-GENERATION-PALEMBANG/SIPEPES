@@ -5,7 +5,7 @@ require('dotenv').config();
 
 const seedAdmin = async () => {
   const email = 'admin@sipepes.com';
-  const password = 'admin123';
+  const password = 'mpsijaya';
   const fullName = 'Admin GG River Care';
   const role = 'admin';
 

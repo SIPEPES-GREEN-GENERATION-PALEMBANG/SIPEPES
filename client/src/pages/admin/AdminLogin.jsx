@@ -10,8 +10,8 @@ export default function AdminLogin() {
   const { login, adminUser } = useAdmin();
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState('admin@sipepes.com');
-  const [password, setPassword] = useState('admin123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -151,14 +151,15 @@ export default function AdminLogin() {
               {/* Input Email (FR-1) */}
               <div className="space-y-1.5">
                 <label className="block text-xs font-bold text-ink uppercase tracking-wider">
-                  Email Admin
+                  Username / Email Admin
                 </label>
                 <input
-                  type="email"
+                  type="text"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@sipepes.or.id"
+                  placeholder="admin"
+                  autoComplete="username"
                   className="w-full h-12 px-4 rounded-2xl border border-garis bg-slate-50 text-sm font-semibold text-ink focus:outline-none focus:bg-white focus:border-ungu-600 focus:ring-4 focus:ring-ungu-100 transition placeholder:text-ink-muted"
                 />
               </div>

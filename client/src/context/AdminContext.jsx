@@ -20,6 +20,10 @@ const isMock = import.meta.env.VITE_USE_MOCK === 'true';
 
 export function AdminProvider({ children }) {
   const [reports, setReports] = useState(() => {
+    if (!isMock) {
+      localStorage.removeItem('sipepes_admin_reports_v2');
+      return [];
+    }
     const saved = localStorage.getItem('sipepes_admin_reports_v2');
     if (saved) {
       try {
@@ -53,7 +57,7 @@ export function AdminProvider({ children }) {
 
   // Selected report for Master-Detail verification view
   const [selectedReportId, setSelectedReportId] = useState(
-    initialReports[0]?.id || null
+    isMock ? (initialReports[0]?.id || null) : null
   );
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -62,9 +66,9 @@ export function AdminProvider({ children }) {
   const [districtFilter, setDistrictFilter] = useState('all');
   const [isLoadingReports, setIsLoadingReports] = useState(false);
 
-  // Simpan cache lokal
+  // Simpan cache lokal hanya pada mode mock
   useEffect(() => {
-    if (reports && reports.length > 0) {
+    if (isMock && reports && reports.length > 0) {
       localStorage.setItem('sipepes_admin_reports_v2', JSON.stringify(reports));
     }
   }, [reports]);
@@ -85,15 +89,10 @@ export function AdminProvider({ children }) {
         }
       }
 
-      // Mode Publik: Ambil laporan publik tervalidasi
+      // Mode Publik: Ambil laporan publik tervalidasi langsung dari database
       const pubRes = await reportsService.getPublicReports();
       if (pubRes?.success && Array.isArray(pubRes.data)) {
-        setReports(prev => {
-          const apiIds = new Set(pubRes.data.map(r => String(r.id)));
-          // Pertahankan laporan lokal yang belum ada di API
-          const localOnly = prev.filter(r => !apiIds.has(String(r.id)));
-          return [...pubRes.data, ...localOnly];
-        });
+        setReports(pubRes.data);
       }
     } catch (err) {
       console.warn('Sinkronisasi API gagal, tetap menggunakan state lokal:', err.message);
@@ -161,6 +160,10 @@ export function AdminProvider({ children }) {
           return { success: true };
         }
       } catch (apiErr) {
+        // Jika server merespons 4xx (misal 401 kredensial salah), jangan bypass ke mock
+        if (apiErr?.status && apiErr.status < 500) {
+          return { success: false, message: apiErr.message || 'Username/Email atau kata sandi tidak valid.' };
+        }
         console.warn('API backend login gagal, mengecek fallback offline:', apiErr.message);
       }
     }

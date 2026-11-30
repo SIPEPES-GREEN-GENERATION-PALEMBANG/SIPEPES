@@ -44,7 +44,7 @@ app.use((req, res) => {
 // 5. Global Error Handler
 app.use(errorHandler);
 
-if (process.env.NODE_ENV !== 'test') {
+if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
   app.listen(PORT, () => {
     console.log(`🚀 SIPEPES Server running at http://localhost:${PORT}${API_PREFIX}`);
     console.log(`📡 Health Check: http://localhost:${PORT}${API_PREFIX}/health`);

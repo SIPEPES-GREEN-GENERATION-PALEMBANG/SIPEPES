@@ -21,7 +21,8 @@ const login = async (req, res, next) => {
       ], 400);
     }
 
-    const cleanEmail = email.trim().toLowerCase();
+    const rawInput = email.trim().toLowerCase();
+    const cleanEmail = rawInput === 'admin' ? 'admin@sipepes.com' : rawInput;
     let user = null;
 
     // 1. Cari pengguna dari database PostgreSQL (Pool)
@@ -57,7 +58,7 @@ const login = async (req, res, next) => {
 
     // 3. Fallback dev mock jika database belum ter-seed
     if (!user && (cleanEmail === 'admin@sipepes.com' || cleanEmail === 'admin@sipepes.or.id')) {
-      const mockHash = await bcrypt.hash('admin123', 10);
+      const mockHash = await bcrypt.hash('mpsijaya', 10);
       user = {
         id: 'admin-default-01',
         email: cleanEmail,

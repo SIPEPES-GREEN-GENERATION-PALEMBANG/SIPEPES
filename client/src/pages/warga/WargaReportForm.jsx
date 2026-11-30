@@ -295,7 +295,7 @@ export default function WargaReportForm() {
 
     let created = null;
 
-    // Coba kirim via API Backend jika live
+    // Kirim via API Backend jika live
     if (import.meta.env.VITE_USE_MOCK !== 'true') {
       try {
         const res = await reportsService.createReport(reportPayload, photoFile);
@@ -303,11 +303,15 @@ export default function WargaReportForm() {
           created = res.data;
         }
       } catch (apiErr) {
-        console.warn('Pengiriman via API backend gagal, beralih ke cache context:', apiErr.message);
+        const msg = apiErr.message || 'Gagal mengirim laporan ke server. Silakan coba lagi.';
+        setIsSubmitting(false);
+        setErrors(prev => ({ ...prev, submit: msg }));
+        setToastMessage(msg);
+        return;
       }
     }
 
-    // Fallback simpan ke context jika offline / belum ada backend
+    // Fallback simpan ke context hanya pada mode mock
     if (!created) {
       created = addReport(reportPayload);
     } else {
