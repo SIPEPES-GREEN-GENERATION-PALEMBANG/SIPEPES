@@ -150,7 +150,7 @@ export const initialReports = [
     reporter_name: "Verifikator: R. Pratama",
     reporter_phone: "+62 811-7788-XXXX",
     reporter_source: "Patroli Relawan GG River Care",
-    photo_url: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
+    photo_url: "https://images.unsplash.com/photo-1621451537084-482c73073a0f?auto=format&fit=crop&w=1200&q=80",
     status: "valid",
     is_urgent: false,
     exif: {
@@ -195,7 +195,7 @@ export const initialReports = [
     reporter_name: "Verifikator: R. Pratama",
     reporter_phone: "+62 811-7788-XXXX",
     reporter_source: "Patroli Relawan GG River Care",
-    photo_url: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1200&q=80",
+    photo_url: "https://images.unsplash.com/photo-1618477388954-7852f32655ec?auto=format&fit=crop&w=1200&q=80",
     status: "valid",
     is_urgent: false,
     exif: {
@@ -358,8 +358,8 @@ export const sempadanList = [
   },
   {
     kode: "PTS-MS-006",
-    nama: "Gandus Hulu / Pulau Kemaro",
-    wilayah: "Kec. Gandus",
+    nama: "Kawasan Pulau Kemaro",
+    wilayah: "Kec. Kalidoni / Ilir Timur II",
     lat: -2.97340,
     lon: 104.79210,
     buffer: "100 m",
@@ -369,7 +369,7 @@ export const sempadanList = [
     status_telemetri: "Online",
     sensor: "Sensor Optik DO",
     last_update: "4 mnt lalu",
-    regu_patroli: "Masyarakat Mitra Kehutanan Gandus",
+    regu_patroli: "Masyarakat Mitra Sempadan Pulau Kemaro",
     kontak_darurat: "(0711) 512-995",
     dasar_hukum: "SK Gubernur Sumsel Kawasan Konservasi Hulu Perairan Sungai Musi & Pulau Kemaro."
   }
@@ -386,9 +386,9 @@ export const auditLogs = [
     initials: "RP",
     tindakan: "VERIFIKASI VALID",
     badge_type: "valid",
-    objek_id: "#SPP-202611-0012",
-    objek_lokasi: "Titik Sempadan 7 Ulu",
-    catatan: "Menyetujui laporan tumpahan oli di Dermaga 7 Ulu, menetapkan kategori berat B3 untuk advokasi pembersihan.",
+    objek_id: "#SPP-202611-0011",
+    objek_lokasi: "Titik Sempadan Benteng Kuto Besak",
+    catatan: "Menyetujui laporan tumpahan oli di BKB, menetapkan kategori berat B3 untuk advokasi pembersihan.",
     hash: "#008436"
   },
   {

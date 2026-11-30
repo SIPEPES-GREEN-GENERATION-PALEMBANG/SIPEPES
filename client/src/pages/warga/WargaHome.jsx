@@ -466,7 +466,7 @@ export default function WargaHome() {
                         }
                       }}
                     >
-                      <Popup className="custom-leaflet-popup">
+                      <Popup className="custom-leaflet-popup" autoPanPadding={[50, 50]}>
                         <div className="w-60 overflow-hidden font-sans">
                           {/* Foto Popup */}
                           <div className="h-28 w-full bg-slate-100 overflow-hidden relative">

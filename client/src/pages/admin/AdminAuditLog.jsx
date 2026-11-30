@@ -46,7 +46,7 @@ export default function AdminAuditLog() {
           <div className="space-y-1">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ungu-100 text-ungu-800 text-xs font-bold">
               <History className="w-3.5 h-3.5" />
-              <span>Transparansi Komunitas (NFR-5)</span>
+              <span>Transparansi Komunitas</span>
             </span>
 
             <h1 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
@@ -111,7 +111,7 @@ export default function AdminAuditLog() {
       {/* Tabel Riwayat Verifikasi */}
       <Card className="p-0 overflow-hidden bg-white shadow-lembut">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full min-w-[640px] text-left border-collapse text-xs">
             <thead>
               <tr className="bg-slate-50 border-b border-garis text-ink-muted uppercase font-bold text-xs select-none">
                 <th className="py-3.5 px-4">Waktu</th>

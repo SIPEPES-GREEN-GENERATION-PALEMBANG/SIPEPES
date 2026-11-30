@@ -290,7 +290,7 @@ export default function WargaTrack() {
               type="text"
               value={inputCode}
               onChange={(e) => setInputCode(e.target.value)}
-              placeholder="Masukkan kode tiket (contoh: MUSI-4821 atau SPP-202611-0012)"
+              placeholder="Contoh: MUSI-4821 atau SPP-202611-0012"
               className="w-full h-12 pl-12 pr-4 bg-slate-50 border border-garis rounded-full text-xs sm:text-sm font-semibold text-ink placeholder:text-ink-muted focus:outline-none focus:border-musi-600 focus:bg-white focus:ring-4 focus:ring-musi-100 transition uppercase tracking-wider"
             />
           </div>

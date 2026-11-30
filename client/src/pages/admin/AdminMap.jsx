@@ -235,7 +235,7 @@ export default function AdminMap() {
                       click: () => setSelectedReportLocal(rep.id)
                     }}
                   >
-                    <Popup className="custom-leaflet-popup">
+                    <Popup className="custom-leaflet-popup" autoPanPadding={[50, 50]}>
                       <div className="w-64 overflow-hidden font-sans">
                         <div className="h-28 w-full bg-slate-900 overflow-hidden relative">
                           <img

@@ -9,7 +9,8 @@ import {
   ArrowRight,
   Info,
   Droplets,
-  Plus
+  Plus,
+  X
 } from 'lucide-react';
 import Card from '../../components/Card';
 import Button from '../../components/Button';
@@ -18,7 +19,7 @@ import Badge from '../../components/Badge';
 export default function WargaGuide() {
   const pollutionTypes = [
     {
-      title: 'Limbah Minyak & Bahan Kimia',
+      title: 'Limbah Minyak & B3',
       badge: 'Tingkat Berat',
       badgeType: 'berat',
       bgClass: 'bg-koral-100 border-koral-500/30 text-ink',
@@ -144,7 +145,7 @@ export default function WargaGuide() {
           <Card className="p-5 sm:p-6 space-y-4 border-tingkat-berat-tx/30">
             <div className="flex items-center gap-2.5 pb-3 border-b border-garis">
               <div className="w-8 h-8 rounded-full bg-tingkat-berat-bg text-tingkat-berat-tx flex items-center justify-center font-bold text-sm shrink-0">
-                ✕
+                <X className="w-4 h-4 stroke-[2.5]" />
               </div>
               <div>
                 <h3 className="font-bold text-ink text-sm sm:text-base">

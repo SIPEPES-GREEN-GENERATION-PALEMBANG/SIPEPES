@@ -180,15 +180,19 @@ export default function AdminSegments() {
                           {p.regu_patroli || 'Relawan GG River Care'}
                         </td>
                         <td className="py-3.5 px-4 text-right font-mono text-xs text-ink-muted whitespace-nowrap">
-                          <button
-                            type="button"
-                            onClick={() => handleCopyCoord(p.koordinat, p.kode)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-slate-100 transition cursor-pointer"
-                            title="Salin koordinat"
-                          >
-                            <span>{p.koordinat}</span>
-                            {isCopied ? <Check className="w-3 h-3 text-toska-800" /> : <Copy className="w-3 h-3 text-ink-muted" />}
-                          </button>
+                          {p.lat && p.lon ? (
+                            <button
+                              type="button"
+                              onClick={() => handleCopyCoord(`${p.lat}, ${p.lon}`, p.kode)}
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg hover:bg-slate-100 transition cursor-pointer text-ink-soft hover:text-ink"
+                              title="Salin koordinat"
+                            >
+                              <span>{`${p.lat}, ${p.lon}`}</span>
+                              {isCopied ? <Check className="w-3.5 h-3.5 text-toska-800" /> : <Copy className="w-3.5 h-3.5 text-ink-muted" />}
+                            </button>
+                          ) : (
+                            <span>-</span>
+                          )}
                         </td>
                       </tr>
                     );
@@ -211,7 +215,13 @@ export default function AdminSegments() {
                 <h3 className="text-sm sm:text-base font-bold text-ink">
                   {wt.label}
                 </h3>
-                <span className="text-xs font-bold text-tingkat-berat-tx">
+                <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                  wt.priority === 'Tingkat Berat'
+                    ? 'bg-tingkat-berat-bg text-tingkat-berat-tx'
+                    : wt.priority === 'Tingkat Sedang'
+                    ? 'bg-tingkat-sedang-bg text-tingkat-sedang-tx'
+                    : 'bg-toska-100 text-toska-800'
+                }`}>
                   {wt.priority}
                 </span>
               </div>

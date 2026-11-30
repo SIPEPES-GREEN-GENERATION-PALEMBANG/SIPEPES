@@ -220,7 +220,7 @@ export default function AdminExport() {
           <div className="space-y-2 max-w-2xl">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ungu-100 text-ungu-800 text-xs font-bold">
               <FileSpreadsheet className="w-3.5 h-3.5" />
-              <span>Modul Advokasi &amp; Ekspor Data (FR-8)</span>
+              <span>Modul Advokasi &amp; Ekspor Data</span>
             </span>
 
             <h1 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
@@ -395,7 +395,7 @@ export default function AdminExport() {
 
                 return (
                   <tr key={rep.id} className="hover:bg-slate-50 transition">
-                    <td className="py-3.5 px-4 font-mono font-bold text-musi-600 tabular-nums">
+                    <td className="py-3.5 px-4 font-mono font-bold text-musi-600 tabular-nums whitespace-nowrap">
                       {rep.tracking_code}
                     </td>
                     <td className="py-3.5 px-4 font-bold text-ink max-w-xs truncate">
