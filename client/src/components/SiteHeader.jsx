@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Droplets, Plus, Menu, X, Shield, BookOpen, Compass, Search } from 'lucide-react';
+import { Plus, Menu, X, BookOpen, Compass, Search } from 'lucide-react';
 import PartnerLogo from './PartnerLogo';
 import Button from './Button';
 
@@ -67,16 +67,8 @@ export default function SiteHeader() {
           ))}
         </nav>
 
-        {/* Tombol Kanan: Masuk Admin & Menu Mobile */}
+        {/* Tombol Kanan: Menu Mobile */}
         <div className="flex items-center gap-2.5 sm:gap-3">
-          {/* Tombol Masuk Admin */}
-          <Link to="/admin/login">
-            <Button variant="garis" size="sm" className="hidden lg:inline-flex">
-              <Shield className="w-3.5 h-3.5 text-ink-soft" />
-              <span>Admin</span>
-            </Button>
-          </Link>
-
           {/* Hamburger Menu Toggle (Mobile < 768px) */}
           <button
             type="button"
@@ -125,13 +117,6 @@ export default function SiteHeader() {
               <Button variant="ajakan" size="md" className="w-full">
                 <Plus className="w-4 h-4 stroke-[2.5]" />
                 <span>Laporkan Pencemaran</span>
-              </Button>
-            </Link>
-
-            <Link to="/admin/login" onClick={() => setMobileMenuOpen(false)}>
-              <Button variant="garis" size="md" className="w-full">
-                <Shield className="w-4 h-4 text-ink-soft" />
-                <span>Masuk Portal Admin</span>
               </Button>
             </Link>
           </div>

@@ -29,7 +29,6 @@ export default function SiteFooter() {
             <Link to="/lapor" className="hover:text-musi-600 transition">Buat Laporan</Link>
             <Link to="/lacak" className="hover:text-musi-600 transition">Lacak Laporan</Link>
             <Link to="/panduan" className="hover:text-musi-600 transition">Panduan</Link>
-            <Link to="/admin/login" className="hover:text-musi-600 transition">Portal Admin</Link>
           </div>
         </div>
 
