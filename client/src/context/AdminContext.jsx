@@ -250,6 +250,8 @@ export function AdminProvider({ children }) {
         });
       } catch (apiErr) {
         console.warn('Gagal sinkronisasi verifikasi ke API backend:', apiErr.message);
+        refreshReports(true);
+        throw apiErr;
       }
     }
   };

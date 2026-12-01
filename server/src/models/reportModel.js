@@ -131,7 +131,7 @@ class ReportModel {
         let text = `
           SELECT id, tracking_code, title, description, latitude, longitude,
                  district, address_landmark, pollution_type, estimated_severity,
-                 photo_url, thumbnail_url, created_at
+                 status, photo_url, thumbnail_url, created_at
           FROM reports
           WHERE status = 'valid'
         `;
@@ -168,7 +168,7 @@ class ReportModel {
       try {
         let queryBuilder = supabase
           .from('reports')
-          .select('id, tracking_code, title, description, latitude, longitude, district, address_landmark, pollution_type, estimated_severity, photo_url, thumbnail_url, created_at')
+          .select('id, tracking_code, title, description, latitude, longitude, district, address_landmark, pollution_type, estimated_severity, status, photo_url, thumbnail_url, created_at')
           .eq('status', 'valid');
 
         if (severity) queryBuilder = queryBuilder.eq('estimated_severity', severity);
