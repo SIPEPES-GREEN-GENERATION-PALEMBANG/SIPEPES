@@ -1,6 +1,20 @@
 const excel = require('exceljs');
 const PDFDocument = require('pdfkit');
 
+// Memastikan bundler serverless (@vercel/nft) menyertakan font standar pdfkit yang dimuat via subpath #standard-fonts
+require('pdfkit/standard-fonts/Helvetica');
+require('pdfkit/standard-fonts/HelveticaBold');
+require('pdfkit/standard-fonts/HelveticaOblique');
+
+const POLLUTION_LABELS = {
+  minyak_oli: 'Limbah Minyak / B3',
+  sampah_domestik: 'Sampah Plastik / Domestik',
+  limbah_industri: 'Limbah Industri',
+  lainnya: 'Lainnya / Gulma',
+};
+
+const formatPollutionLabel = (value) => POLLUTION_LABELS[value] || value || '-';
+
 /**
  * Service Pembuatan Berkas Ekspor Advokasi (Excel & PDF)
  * Acuan: docs/API_CONTRACT.md & docs/ERD_SCHEMA.md
@@ -27,7 +41,8 @@ const generateExcel = async (reports = []) => {
     { header: 'Tanggal Lapor', key: 'created_at', width: 18 },
     { header: 'Kecamatan', key: 'district', width: 22 },
     { header: 'Patokan Lokasi', key: 'address_landmark', width: 30 },
-    { header: 'Jenis Pencemaran', key: 'pollution_type', width: 20 },
+    { header: 'Koordinat', key: 'coordinates', width: 24 },
+    { header: 'Jenis Pencemaran', key: 'pollution_type', width: 24 },
     { header: 'Tingkat Dugaan', key: 'estimated_severity', width: 16 },
     { header: 'Status Verifikasi', key: 'status', width: 16 },
     { header: 'Nama Pelapor', key: 'reporter_name', width: 20 },
@@ -55,13 +70,19 @@ const generateExcel = async (reports = []) => {
         })
       : '-';
 
+    const coordinates =
+      report.latitude != null && report.longitude != null
+        ? `${report.latitude}, ${report.longitude}`
+        : '-';
+
     const row = worksheet.addRow({
       no: index + 1,
       tracking_code: report.tracking_code || '-',
       created_at: formattedDate,
       district: report.district || '-',
       address_landmark: report.address_landmark || '-',
-      pollution_type: report.pollution_type || '-',
+      coordinates,
+      pollution_type: formatPollutionLabel(report.pollution_type),
       estimated_severity: (report.estimated_severity || '-').toUpperCase(),
       status: (report.status || '-').toUpperCase(),
       reporter_name: report.reporter_name || 'Warga Peduli',
@@ -145,7 +166,7 @@ const generatePDF = (reports = []) => {
             .font('Helvetica')
             .fillColor('#475569')
             .text(
-              `Kecamatan: ${report.district || '-'} | Patokan: ${report.address_landmark || '-'} | Jenis: ${report.pollution_type || '-'}`
+              `Kecamatan: ${report.district || '-'} | Patokan: ${report.address_landmark || '-'} | Jenis: ${formatPollutionLabel(report.pollution_type)}`
             );
 
           doc

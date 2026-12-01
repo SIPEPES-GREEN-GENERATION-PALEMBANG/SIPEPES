@@ -114,9 +114,19 @@ export const reportsService = {
     const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || '/api/v1';
     const token = localStorage.getItem('sipepes_admin_token');
 
-    const params = new URLSearchParams({
-      format,
-      ...filters,
+    const params = new URLSearchParams();
+    params.set('format', format);
+
+    Object.entries(filters || {}).forEach(([key, value]) => {
+      if (
+        value !== undefined &&
+        value !== null &&
+        value !== '' &&
+        value !== 'all' &&
+        value !== 'Semua Kecamatan'
+      ) {
+        params.set(key, String(value));
+      }
     });
 
     const response = await fetch(`${apiBaseUrl}/admin/reports/export?${params.toString()}`, {

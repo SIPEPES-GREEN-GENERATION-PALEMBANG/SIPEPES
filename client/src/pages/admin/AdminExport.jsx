@@ -169,16 +169,23 @@ export default function AdminExport() {
     }
   };
 
+  const buildExportFilters = () => ({
+    district:
+      selectedDistrict !== 'all' && selectedDistrict !== 'Semua Kecamatan'
+        ? selectedDistrict
+        : undefined,
+    severity: selectedSeverity !== 'all' ? selectedSeverity : undefined,
+    startDate: startDate || undefined,
+    endDate: endDate || undefined,
+    status: 'valid',
+  });
+
   // Unduh Berkas PDF Nyata (Memanggil API Server atau Print Stream)
   const handleExportPDF = async () => {
     setIsDownloading(true);
 
     try {
-      await reportsService.exportReports('pdf', {
-        district: selectedDistrict !== 'all' && selectedDistrict !== 'Semua Kecamatan' ? selectedDistrict : undefined,
-        severity: selectedSeverity !== 'all' ? selectedSeverity : undefined,
-        status: 'valid'
-      });
+      await reportsService.exportReports('pdf', buildExportFilters());
       setToastMessage('Berkas PDF Eksekutif berhasil diunduh dari server.');
     } catch (err) {
       console.warn('Gagal unduh PDF API, membuka dialog cetak:', err.message);
@@ -194,11 +201,7 @@ export default function AdminExport() {
     setIsDownloading(true);
 
     try {
-      await reportsService.exportReports('excel', {
-        district: selectedDistrict !== 'all' && selectedDistrict !== 'Semua Kecamatan' ? selectedDistrict : undefined,
-        severity: selectedSeverity !== 'all' ? selectedSeverity : undefined,
-        status: 'valid'
-      });
+      await reportsService.exportReports('excel', buildExportFilters());
       setToastMessage('Berkas Excel resmi berhasil diunduh dari server.');
     } catch (err) {
       console.warn('Gagal unduh Excel API, beralih ke pembuatan CSV lokal:', err.message);

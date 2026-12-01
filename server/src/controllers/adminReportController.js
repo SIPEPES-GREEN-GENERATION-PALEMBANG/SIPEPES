@@ -287,15 +287,54 @@ const verifyReport = async (req, res, next) => {
   }
 };
 
+const cleanQueryParam = (value) => {
+  if (typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  const lower = trimmed.toLowerCase();
+  if (
+    lower === 'undefined' ||
+    lower === 'null' ||
+    lower === 'all' ||
+    lower === 'semua kecamatan' ||
+    lower === 'semua tingkat'
+  ) {
+    return null;
+  }
+  return trimmed;
+};
+
+const normalizeDateBoundary = (dateStr, isEnd = false) => {
+  if (!dateStr) return null;
+  if (dateStr.includes('T')) return dateStr;
+  return isEnd ? `${dateStr}T23:59:59.999+07:00` : `${dateStr}T00:00:00.000+07:00`;
+};
+
 /**
  * 4. GET /api/v1/admin/reports/export
  * Ekspor data rekapitulasi laporan ke format Excel (.xlsx) atau PDF (.pdf)
  */
 const exportReports = async (req, res, next) => {
   try {
-    const { format = 'excel', status, district } = req.query;
+    const {
+      format = 'excel',
+      status,
+      district,
+      severity,
+      startDate,
+      endDate,
+      start_date,
+      end_date,
+    } = req.query;
+
+    const cleanStatus = cleanQueryParam(status);
+    const cleanDistrict = cleanQueryParam(district);
+    const cleanSeverity = cleanQueryParam(severity);
+    const startBoundary = normalizeDateBoundary(cleanQueryParam(startDate || start_date), false);
+    const endBoundary = normalizeDateBoundary(cleanQueryParam(endDate || end_date), true);
 
     let reports = [];
+    let fetchedFromPg = false;
 
     if (pool) {
       try {
@@ -303,34 +342,55 @@ const exportReports = async (req, res, next) => {
         const params = [];
         let idx = 1;
 
-        if (status) {
-          const normStatus = status === 'diverifikasi' ? 'valid' : status;
+        if (cleanStatus) {
+          const normStatus = cleanStatus === 'diverifikasi' ? 'valid' : cleanStatus;
           text += ` AND status = $${idx++}`;
           params.push(normStatus);
         }
-        if (district) {
-          text += ` AND district = $${idx++}`;
-          params.push(district);
+        if (cleanDistrict) {
+          text += ` AND LOWER(district) = LOWER($${idx++})`;
+          params.push(cleanDistrict);
+        }
+        if (cleanSeverity) {
+          text += ` AND LOWER(estimated_severity) = LOWER($${idx++})`;
+          params.push(cleanSeverity);
+        }
+        if (startBoundary) {
+          text += ` AND created_at >= $${idx++}`;
+          params.push(startBoundary);
+        }
+        if (endBoundary) {
+          text += ` AND created_at <= $${idx++}`;
+          params.push(endBoundary);
         }
 
         text += ' ORDER BY created_at DESC;';
         const result = await query(text, params);
         reports = result.rows;
+        fetchedFromPg = true;
       } catch (err) {
         console.warn('⚠️ [PG_EXPORT_FAIL] Mengalihkan ke Supabase client:', err.message);
       }
     }
 
-    if (reports.length === 0 && process.env.SUPABASE_URL && !process.env.SUPABASE_URL.includes('your-project-id')) {
+    if (
+      !fetchedFromPg &&
+      process.env.SUPABASE_URL &&
+      !process.env.SUPABASE_URL.includes('your-project-id')
+    ) {
       let sbQuery = supabase.from('reports').select('*').order('created_at', { ascending: false });
-      if (status) {
-        const normStatus = status === 'diverifikasi' ? 'valid' : status;
+      if (cleanStatus) {
+        const normStatus = cleanStatus === 'diverifikasi' ? 'valid' : cleanStatus;
         sbQuery = sbQuery.eq('status', normStatus);
       }
-      if (district) sbQuery = sbQuery.eq('district', district);
+      if (cleanDistrict) sbQuery = sbQuery.ilike('district', cleanDistrict);
+      if (cleanSeverity) sbQuery = sbQuery.eq('estimated_severity', cleanSeverity.toLowerCase());
+      if (startBoundary) sbQuery = sbQuery.gte('created_at', startBoundary);
+      if (endBoundary) sbQuery = sbQuery.lte('created_at', endBoundary);
 
       const { data, error } = await sbQuery;
-      if (!error && data) reports = data;
+      if (error) throw error;
+      reports = data || [];
     }
 
     const isPdf = (format || '').toLowerCase() === 'pdf';
@@ -339,7 +399,7 @@ const exportReports = async (req, res, next) => {
       const pdfBuffer = await generatePDF(reports);
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader('Content-Disposition', 'attachment; filename="Rekap_Advokasi_SIPEPES.pdf"');
-      return res.send(pdfBuffer);
+      return res.send(Buffer.isBuffer(pdfBuffer) ? pdfBuffer : Buffer.from(pdfBuffer));
     } else {
       const excelBuffer = await generateExcel(reports);
       res.setHeader(
@@ -347,7 +407,7 @@ const exportReports = async (req, res, next) => {
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
       );
       res.setHeader('Content-Disposition', 'attachment; filename="Rekap_Advokasi_SIPEPES.xlsx"');
-      return res.send(excelBuffer);
+      return res.send(Buffer.isBuffer(excelBuffer) ? excelBuffer : Buffer.from(excelBuffer));
     }
   } catch (err) {
     next(err);
